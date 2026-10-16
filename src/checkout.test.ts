@@ -8,4 +8,12 @@ describe('Checkout', () => {
 
     expect(price).toBe(0);
   });
+
+  it('should return a 50 total when there is 1 A type item', () => {
+    const checkout = new Checkout({ "A": 50 });
+    checkout.scan("A");
+    const price = checkout.total();
+
+    expect(price).toBe(50);
+  });
 });
