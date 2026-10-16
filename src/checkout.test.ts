@@ -1,8 +1,11 @@
-import { describe, it, assert } from 'vitest'
+import { describe, it, expect } from 'vitest'
 import { Checkout } from './checkout'
 
 describe('Checkout', () => {
-  it('can be created', () => {
-    assert.isTrue(2*2 === 4);
-  })
-})
+  it('should return a 0 total when there are no items', () => {
+    const checkout = new Checkout({});
+    const price = checkout.total();
+
+    expect(price).toBe(0);
+  });
+});
