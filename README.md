@@ -18,37 +18,43 @@ Items are identified by a single letter. Prices are in cents.
 ### Rules
 
 - Items are scanned one at a time.
-- Items can be scanned in any order: `BAB` costs the same as `ABB`.
+- Items can be scanned in any order: `CDAB` costs the same as `ABCD`.
 - An offer applies as many times as possible, and any remaining items are charged at the unit price. For example, four A cost one offer (130) plus one A (50) = 180.
-- The total can be requested at any time, including halfway through a basket, and must be correct for the items scanned so far.
 
 ### Interface
 
 ```typescript
-const checkout = new Checkout(pricingRules)
-checkout.scan('A')
-checkout.scan('B')
-checkout.total() // 80
+const checkout = new Checkout(pricingRules);
+checkout.scan('A');
+checkout.scan('B');
+checkout.total(); // 80
 ```
 
-Pricing rules are passed in when the checkout is created, because prices and offers change often and should not require code changes.
+Pricing rules are passed in when the checkout is created, because prices and offers change more often than the checkout logic.
 
-### Examples
+## Covered cases
 
-| Items scanned | Total |
-| ------------- | ----- |
-| (none)        | 0     |
-| A             | 50    |
-| AB            | 80    |
-| CDBA          | 115   |
-| AAA           | 130   |
-| AAAA          | 180   |
-| AAAAAA        | 260   |
-| BB            | 45    |
-| BAB           | 95    |
-| AAABB         | 175   |
+Every example below has a test in `src/checkout.test.ts`.
 
-Incremental scanning: scanning A, B, A, A, B gives a running total of 50, 80, 130, 160 and 175.
+| Items scanned | Total | What it covers                       |
+| ------------- | ----- | ------------------------------------ |
+| (none)        | 0     | Empty basket                         |
+| A             | 50    | Single item at unit price            |
+| AB            | 80    | Different items                      |
+| CDAB          | 115   | Scanning order doesn't matter        |
+| AA            | 100   | Repeated items below the offer       |
+| AAA           | 130   | Exact offer                          |
+| AAAA          | 180   | Offer plus remaining units           |
+| BB            | 45    | Offer on a second product            |
+| DABABA        | 190   | Several offers in a mixed basket     |
+
+## Design
+
+- `Checkout` counts the quantity of each scanned item and asks the pricing rules for the total.
+- `Offer` is a value object that knows how to price a quantity given the unit price.
+- Pricing rules are a plain record of unit price plus optional offer.
+
+The reasoning behind each decision, in the order it came up while doing TDD, is in [DECISIONS.md](DECISIONS.md). The commit history follows the red-green-refactor cycles step by step.
 
 ### Out of scope
 
