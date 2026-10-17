@@ -52,4 +52,8 @@ describe('Checkout', () => {
     expect(price("BB")).toBe(45);
   });
 
+  it('should apply several offers to a mixed basket', () => {
+    expect(price('DABABA')).toBe(190);
+  });
+
 });
