@@ -33,8 +33,12 @@ describe('Checkout', () => {
     expect(price("AA")).toBe(100);
   });
 
-  it('should apply a multi-buy offer', () => {
+  it('should apply a multi-buy offer of 3 A type items', () => {
     expect(price("AAA")).toBe(130);
+  });
+
+  it('should apply a multi-buy offer of 4 A type items', () => {
+    expect(price("AAAA")).toBe(180);
   });
 
 });

@@ -10,14 +10,15 @@ export class Checkout {
     };
 
     total(): number {
-        if(this.items.length === 3 && this.items.every(item => item === "A")) return 130;
+        const numberOfA = this.items.filter(item => item === 'A').length;
+        const offerGroups = Math.trunc(numberOfA / 3);
+        const singleUnits = numberOfA % 3;
+        const priceOfA = offerGroups * 130 + singleUnits * this.pricingRules['A'];
 
-        let sum = 0;
+        const priceOfOthers = this.items
+            .filter(item => item !== 'A')
+            .reduce((sum, item) => sum + this.pricingRules[item], 0);
 
-        this.items.forEach(
-            item => sum += this.pricingRules[item]
-        );
-
-        return sum;
+        return priceOfA + priceOfOthers;
     }
 }
