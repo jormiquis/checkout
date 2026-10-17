@@ -2,7 +2,7 @@ export class Checkout {
 
     private items: string[] = [];
 
-    constructor (private readonly rules: Record<string, number>) {};
+    constructor (private readonly pricingRules: Record<string, number>) {};
 
 
     scan(item: string): void {
@@ -13,7 +13,7 @@ export class Checkout {
         let sum = 0;
 
         this.items.forEach(
-            item => sum += this.rules[item]
+            item => sum += this.pricingRules[item]
         );
 
         return sum;
