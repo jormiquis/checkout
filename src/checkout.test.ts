@@ -29,4 +29,8 @@ describe('Checkout', () => {
     expect(price("CDAB")).toBe(115);
   });
 
+  it('should total repeated items', () => {
+    expect(price("AA")).toBe(100);
+  });
+
 });
