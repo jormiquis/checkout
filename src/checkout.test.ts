@@ -26,5 +26,15 @@ describe('Checkout', () => {
     expect(price).toBe(80);
   });
 
+  it('should return a 115 total when there are 1 of every known items type AND they are scanned in no specific order', () => {
+    const checkout = new Checkout({ "A": 50, "B": 30, "C": 20, "D": 15 });
+    checkout.scan("C");
+    checkout.scan("D");
+    checkout.scan("B");
+    checkout.scan("A");
+    const price = checkout.total();
+
+    expect(price).toBe(115);
+  });
 
 });
