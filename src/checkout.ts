@@ -1,36 +1,28 @@
-type Offer = { quantity: number; price: number };
+import { Offer } from './Offer';
+
 type PricingRule = { unitPrice: number; offer?: Offer };
 export type PricingRules = Record<string, PricingRule>;
 
-
 export class Checkout {
+  private items = new Map<string, number>();
 
-    private items: Map<string, number> = new Map<string, number> ();
+  constructor(private readonly pricingRules: PricingRules) {};
 
-    constructor (private readonly pricingRules: PricingRules) {};
+  scan(item: string): void {
+    this.items.set(item, (this.items.get(item) ?? 0) + 1);
+  }
 
+  total(): number {
+    let sum = 0;
 
-    scan(item: string): void {
-         this.items.set(item, (this.items.get(item) ?? 0) + 1);
-    };
+    this.items.forEach((quantity, item) => {
 
-    total(): number {
-        let sum = 0;
+      const { unitPrice, offer } = this.pricingRules[item];
+      sum += offer
+        ? offer.priceFor(quantity, unitPrice)
+        : quantity * unitPrice;
+    });
 
-        this.items.forEach((itemQuantity, item) => {
-            const rule = this.pricingRules[item];
-            const offer = rule.offer;
-
-            if (!offer) {
-                sum += (itemQuantity * rule.unitPrice);
-                return;
-            }
-
-            const offerGroups = Math.floor(itemQuantity / offer.quantity);
-            const singleUnits = itemQuantity % offer.quantity;
-            sum += (offerGroups * offer.price) + (singleUnits * rule.unitPrice);
-        });
-
-        return sum;
-    }
+    return sum;
+  }
 }

@@ -1,13 +1,15 @@
 import { describe, it, expect } from 'vitest';
-
+import { Offer } from './Offer';
 import { Checkout, PricingRules } from './checkout';
+
 const price = (products: string): number => {
   const pricingRules: PricingRules = {
-    A: { unitPrice: 50, offer: { quantity: 3, price: 130 }},
-    B: { unitPrice: 30, offer: { quantity: 2, price: 45 }},
+    A: { unitPrice: 50, offer: new Offer(3, 130) },
+    B: { unitPrice: 30, offer: new Offer(2, 45) },
     C: { unitPrice: 20 },
-    D: { unitPrice: 15 }
+    D: { unitPrice: 15 },
   };
+
   const checkout: Checkout = new Checkout(pricingRules);
 
   Array.from(products).forEach((product: string) => {
