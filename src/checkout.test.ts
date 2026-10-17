@@ -16,4 +16,15 @@ describe('Checkout', () => {
 
     expect(price).toBe(50);
   });
+
+  it('should return a 80 total when there are 1 A type item and 1 B type item', () => {
+    const checkout = new Checkout({ "A": 50, "B": 30 });
+    checkout.scan("A");
+    checkout.scan("B");
+    const price = checkout.total();
+
+    expect(price).toBe(80);
+  });
+
+
 });
