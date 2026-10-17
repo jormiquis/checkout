@@ -1,8 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { Checkout } from './checkout';
 
+import { Checkout, PricingRules } from './checkout';
 const price = (products: string): number => {
-  const pricingRules = { A: 50, B: 30, C: 20, D: 15 };
+  const pricingRules: PricingRules = {
+    A: { unitPrice: 50, offer: { quantity: 3, price: 130 }},
+    B: { unitPrice: 30, offer: { quantity: 2, price: 45 }},
+    C: { unitPrice: 20 },
+    D: { unitPrice: 15 }
+  };
   const checkout: Checkout = new Checkout(pricingRules);
 
   Array.from(products).forEach((product: string) => {
@@ -33,12 +38,16 @@ describe('Checkout', () => {
     expect(price("AA")).toBe(100);
   });
 
-  it('should apply a multi-buy offer of 3 A type items', () => {
+  it('should apply an offer', () => {
     expect(price("AAA")).toBe(130);
   });
 
-  it('should apply a multi-buy offer of 4 A type items', () => {
+  it('should apply an offer and some other single items', () => {
     expect(price("AAAA")).toBe(180);
+  });
+
+  it('should apply offers to different products', () => {
+    expect(price("BB")).toBe(45);
   });
 
 });
